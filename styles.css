@@ -1,54 +1,382 @@
+@charset 'utf-8';
+
+/*layout*/
+
+* {
+	margin: 0;
+	padding: 0;
+}
+
 body {
-  margin: 15px;
-  max-width: 1410px;
-  transition: all 500ms;
-  padding-bottom: 20px;
+	font-family:'Redaction',serif;
+	background-color: #ebede8;
 }
 
-h1, p {font-family: Quicksand;}
-
-h1 {font-size: 1.7em;}
-
-p {
-  font-size: 1.2em;
-  line-height: 130%;
+article {
+	border: 1px solid #4a6330;
+	margin-bottom: 0.5em;
 }
+
+.intro {
+	background-color: #B6C9A1;
+}
+
+.elaboration {
+	background-color: #B6C9A1;
+}
+
+.analysis {
+	background-color: #B6C9A1;
+}
+
+figure { margin-bottom: 0.5em; }
+
+.intro { grid-area: wendy;}
+
+.elaboration {grid-area: jared;}
+
+.analysis {grid-area: neil;}
 
 img {
-  width: 100%;
-  height: auto;
+	max-width: 100%;
+	height: auto;
 }
 
-#color-mode {
-  width: 24px;
-  height: auto;
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  cursor: pointer;
+.caption {
+	display: block;
+	width: 280px;
 }
 
-#color-mode:active {opacity: 0.5;}
-
-@media (min-width: 640px) {
-  h1 {font-size: 2em;}
+p {
+	padding: 10px;
 }
 
-@media (min-width: 640px) and (max-width: 959px) {
-  p {font-size: 1.4em;}
+figure#tralfamadorian {grid-area: oscar;}
+
+figure#tolkien {grid-area: green;}
+
+figure#slaughterhouse {grid-area: max;}
+
+figure#hand {grid-area: blue;}
+
+figure#dorian {grid-area: bruno;}
+
+figure#wilde {grid-area: purple;}
+
+header {
+	grid-area: huxley;
+	display: flex;
+	flex-direction: column;
+	width: 100;
+	gap: 0.3em;
+	padding: 1em;
 }
 
-@media (min-width: 960px) {
-  main {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
+footer {grid-area: marco;}
 
-  img, article {width: 49%;}
+.subheader {
+	grid-area: subheader;
+	padding-bottom: 1em;
 }
 
-@media (min-width: 1440px) {
-  body {margin: auto;}
-  p {font-size: 1.4em;}
+#container, #container2, #container3 {
+	padding: 1em;
+	display: flex;
+	flex-direction: column;
+}
+
+/*text*/
+
+h1 {font-size: 2em;}
+
+nav {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3em;
+	font-size: 1.2em;
+}
+
+h2 {font-size: 1.7em;}
+
+h2#start {padding: 0.5em;}
+
+.subheader {display: block;}
+
+.subheader h2 {font-size: 1.4em;}
+
+.subheader h3 {font-size: 1.2em;}
+
+p {
+	font-size: 1.1em;
+	line-height: 1.2em;
+}
+
+.caption {font-size: 1em;}
+
+span {font-style: italic;}
+
+/*svg*/
+
+svg {
+	width: 125px;
+	height:auto;
+	position: sticky;
+	top: 20px;
+}
+
+/*links*/
+
+a.logo:link, a.logo:visited {fill: #0A0A0A;}
+
+a.logo:hover {opacity: 0.6;}
+
+a.logo:active {
+	opacity: 1;
+	fill: #2993A3;
+}
+
+a.book:link, a.book:visited {
+	text-decoration: none;
+	color: #4a6330;
+}
+
+a.book:hover {
+	text-decoration: underline;
+	color: black;
+}
+
+a.book:active {
+	filter: blur(1px);
+	color: white;
+}
+
+a.internal:link, a.internal:visited {
+	color: darkblue;
+	text-decoration: underline;
+}
+
+a.internal:hover {color: black;}
+
+a.internal:active {
+	filter:blur(1px);
+	color: white;
+}
+
+a.reload:link, a.reload:visited {
+	text-decoration: underline;
+	text-decoration-color: royalblue;
+	color: black;
+}
+
+a.reload:hover {opacity: 0.65;}
+
+a.reload:active {
+	opacity: 1;
+	color: white;
+	text-decoration-color: white;
+	filter: blur(1px);
+}
+
+.quote {
+	text-decoration: underline;
+	font-weight: bold;
+}
+
+.quote:hover {
+	opacity: 0.6;
+}
+
+
+@media (min-width: 42em){
+	header, nav {
+	display: flex;
+	flex-direction: row;
+	gap: 1em;
+}
+
+	header {
+		gap: 3em;
+	}
+
+	article, figure { margin-bottom: 0 }
+
+	#container {
+		width: 95%;
+		margin:auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1em;
+		grid-template-areas:
+		"huxley huxley"
+		"oscar wendy"
+		"jared green"
+		"marco .";
+	}
+
+	#container2 {
+		width: 95%;
+		margin:auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1em;
+		grid-template-areas:
+		"huxley huxley"
+		"subheader ."
+		"max wendy"
+		"jared blue"
+		"neil neil"
+		"marco .";
+	}
+
+	#container3 {
+		width: 95%;
+		margin: auto;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1em;
+		grid-template-areas:
+		"huxley huxley"
+		"subheader ."
+		"bruno wendy"
+		"jared purple"
+		"neil neil"
+		"marco .";
+	}
+
+	h1 {
+	font-size: 2.5em;
+}
+
+	nav { font-size: 1.3em }
+
+	.subheader h2 {
+	font-size: 1.8em;
+}
+
+.subheader h3 {
+	font-size: 1.4em;
+}
+
+	p {
+		font-size: 1.3em;
+		line-height: 1.4em;
+	}
+}
+
+@media (min-width: 55em) {
+	#container {
+	width: 95%;
+	margin: auto;
+	max-width: 1440px;
+	display: grid;
+	grid-template-columns: 1fr 2fr 2fr 2fr;
+	gap: 1em;
+	grid-template-areas:
+		"huxley huxley huxley huxley"
+		"marco oscar wendy wendy"
+		"marco jared jared green";
+}
+
+#container2 {
+	width: 95%;
+	margin: auto;
+	max-width: 1440px;
+	padding-bottom: 1em;
+	display: grid;
+	grid-template-columns: 1fr 2fr 2fr 2fr;
+	gap: 1em;
+	grid-template-areas:
+		"huxley huxley huxley huxley"
+		"subheader max wendy wendy"
+		"marco max wendy wendy"
+		"marco jared jared blue"
+		"marco neil neil neil";
+}
+
+#container3 {
+	width: 95%;
+	margin: auto;
+	max-width: 1440px;
+	padding-bottom: 1em;
+	display: grid;
+	grid-template-columns: 1fr 2fr 2fr 2fr;
+	gap: 1em;
+	grid-template-areas:
+		"huxley huxley huxley huxley"
+		"subheader bruno wendy wendy"
+		"marco bruno wendy wendy"
+		"marco jared jared purple"
+		"marco neil neil neil"
+}
+}
+
+@media only screen and (prefers-color-scheme: dark) {
+body {
+		background-color: #232422;
+	}
+
+	svg {fill: #ebede8;}
+
+	svg:hover {opacity: 0.6em;}
+
+	svg:active {
+		opacity: 1em;
+		fill: #0A0A0A;
+	}
+
+	a.internal:link, a.internal:visited {color: #ebede8;}
+
+	a.internal:hover {color: #0A0A0A;}
+
+	a.internal:active {color: #ebede8;}
+
+	a.reload:link, a.reload:visited {
+		color: #ebede8;
+		text-decoration-color: #ebede8;
+	}
+
+	a.reload:hover {
+		color: #0A0A0A;
+		text-decoration-color: #0A0A0A;
+	}
+
+	a.reload:active {
+		color: #ebede8;
+		text-decoration-color: #ebede8;
+	}
+
+	a.book:link, a.book:visited {
+		color: #B6C9A1;
+		text-decoration: underline;
+	}
+
+	a.book:hover {color: black;}
+
+	a.book:active {color: #ebede8;}
+
+	h2 {
+		color: #ebede8;
+	}
+
+	h3 { color: #ebede8; }
+
+	article {
+	border: 1px solid #B6C9A1;
+	}
+
+	.intro {
+	background-color: #232b19;
+	}
+
+	.elaboration {
+		background-color: #232b19;
+	}
+
+	.analysis {
+		background-color: #232b19;
+	}
+
+	p {color: #ebede8;}
+
+	p.caption {color: white;}
 }
